@@ -8,15 +8,9 @@ const models = [
 const examples=[['Français',"L'intelligence artificielle transforme notre façon d'apprendre."],['Anglais','Artificial intelligence is changing the way we learn.'],['Chinois simplifié','人工智能正在改变我们的学习方式。'],['Chinois traditionnel','人工智慧正在改變我們的學習方式。'],['Arabe','يغير الذكاء الاصطناعي طريقة تعلمنا.'],['Japonais','人工知能は私たちの学び方を変えています。'],['Espagnol','La inteligencia artificial está cambiando nuestra forma de aprender.'],['Emoji','Bonjour 👋🌍 !']];
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('fr-FR');
-const vocabLabel=m=>`Vocabulaire : ${fmt(m.vocab)} tokens ordinaires`;
+const vocabLabel=m=>`Taille du vocabulaire : ${fmt(m.vocab)} tokens`;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
-for(const m of models){const label=el('label');const c=el('input');c.type='checkbox';c.value=m.id;c.checked=['gpt4o','deepseek-v3'].includes(m.id);const box=el('div');box.append(el('strong',m.name),el('br'),el('small',m.detail),el('span',vocabLabel(m),'vocab-size'));label.append(c,box);$('models').append(label);}
-const vocabChart=$('vocab-chart');
-for(const m of [...models].sort((a,b)=>b.vocab-a.vocab)){
- const row=el('div',undefined,'vocab-row');
- const label=el('div',undefined,'vocab-row-label');label.append(el('strong',m.name),el('span',fmt(m.vocab)+' tokens'));
- const bar=el('div',undefined,'bar vocab-bar');bar.setAttribute('aria-hidden','true');const fill=el('span');fill.style.width=`${100*m.vocab/Math.max(...models.map(x=>x.vocab))}%`;bar.append(fill);row.append(label,bar);vocabChart.append(row);
-}
+for(const m of models){const label=el('label');const c=el('input');c.type='checkbox';c.value=m.id;c.checked=['gpt4o','deepseek-v3'].includes(m.id);const box=el('div');box.append(el('strong',m.name),el('br'),el('small',m.detail),el('div',vocabLabel(m),'vocab-size'));label.append(c,box);$('models').append(label);}
 for(const [lang,text] of examples){const b=el('button',lang);b.onclick=()=>$('text').value=text;$('examples').append(b);}
 const cache=new Map();let python;
 async function load(m){if(!cache.has(m.id)){cache.set(m.id,(async()=>{if(m.kind==='gpt'){const {Tiktoken}=await import('https://esm.sh/js-tiktoken@1.0.21/lite');const rank=await import(m.encoding==='o200k_base'?'https://esm.sh/js-tiktoken@1.0.21/ranks/o200k_base':'https://esm.sh/js-tiktoken@1.0.21/ranks/cl100k_base');return new Tiktoken(rank.default);}const {AutoTokenizer,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');env.allowLocalModels=false;return AutoTokenizer.from_pretrained(m.repo);})().catch(e=>{cache.delete(m.id);throw e;}));}return cache.get(m.id);}
