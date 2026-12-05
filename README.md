@@ -19,3 +19,6 @@ Pour un test local : `python -m http.server 8000`, puis http://localhost:8000. N
 - Syntaxe JS/Python contrôlée localement, mais pas de test de bout en bout avec téléchargement des dépendances dans un navigateur.
 
 Sources : https://huggingface.co/spaces/xu-song/tokenizer-arena ; https://github.com/openai/tiktoken ; https://huggingface.co/deepseek-ai/DeepSeek-V3 ; https://huggingface.co/deepseek-ai/DeepSeek-R1 ; https://huggingface.co/Qwen/Qwen2.5-7B-Instruct ; https://pyodide.org/ ; https://huggingface.co/docs/transformers.js/.
+
+## Version 2 — Vocabulaire
+La sélection des modèles et les résultats affichent la taille du vocabulaire ordinaire (sans tokens spéciaux ni emplacements réservés) : GPT-4o 199 998, GPT-4 100 256, DeepSeek V3/R1 128 000, Qwen2.5 151 643. Ces valeurs de référence proviennent des vocabulaires publiés ; elles ne sont pas recalculées à chaque analyse. Un volet pédagogique repliable explique la définition et affiche un graphique. Aucun changement du moteur de tokenisation.
